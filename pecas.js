@@ -145,7 +145,10 @@ const PECAS = [
   { id: "blusa-boca", colecao: "y2k", tipo: "nova", nome: "Blusa boca", categoria: "Blusas", preco: 79.9,
     texto: "Modelo ombro a ombro. Atitude estampada no look.",
     tamanhos: ["PP", "P", "M", "G", "GG"],
-    cores: [{ nome: "Preta e branca", cor: "linear-gradient(90deg, #1d1d1f 50%, #fff 50%)", fotos: ["fotos/blusa-boca-1.jpg", "fotos/blusa-boca-2.jpg", "fotos/blusa-boca-3.jpg"] }] },
+    cores: [
+      { nome: "Preta", cor: "#1d1d1f", fotos: ["fotos/blusa-boca-1.jpg", "fotos/blusa-boca-2.jpg", "fotos/blusa-boca-3.jpg"] },
+      { nome: "Branca", cor: "#fff", fotos: ["fotos/blusa-boca-branca-1.jpg"] },
+    ] },
   { id: "blusa-98", colecao: "y2k", tipo: "nova", nome: "Blusa 98", categoria: "Blusas", preco: 69.9,
     texto: "Modelo ombro a ombro.",
     tamanhos: ["PP", "P", "M", "G", "GG"],

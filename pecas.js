@@ -18,6 +18,7 @@ const COLECOES = [
 // tipo "brecho" -> botão Reservar, e pode ter estado: "Seminova, sem marcas de uso"
 // tamanhos e material são opcionais. Sem eles, o site não mostra o campo.
 // Se uma cor tiver tamanhos diferentes, coloque tamanhos dentro da cor.
+// medidas: tabela de medidas do corpo em cm. Aparece embaixo dos tamanhos.
 // opcoes: para conjuntos, o que a cliente pode levar e o preço de cada opção.
 // fundo: cor atrás da foto, para mostrar a foto inteira no quadro.
 const PECAS = [
@@ -121,6 +122,15 @@ const PECAS = [
       { nome: "Bordô", cor: "#64182a", fotos: ["fotos/colorida-bordo-1.jpg"] },
       { nome: "Verde-escuro", cor: "#38432a", fotos: ["fotos/colorida-verde-escuro-1.jpg"] },
       { nome: "Marrom", cor: "#432c29", fotos: ["fotos/colorida-marrom-1.jpg"] },
+    ] },
+  { id: "calca-pilates", colecao: "everyday", tipo: "nova", nome: "Calça pilates", categoria: "Calças", preco: 95,
+    texto: "Modelo pantalona de cintura média, estilosa, com boca de sino larga.",
+    tamanhos: ["P", "M", "G", "GG"],
+    medidas: { titulos: ["Tamanho", "Cintura", "Quadril"], linhas: [["P", 64, 82], ["M", 72, 90], ["G", 80, 98], ["GG", 84, 102]] },
+    cores: [
+      { nome: "Marrom", cor: "#523429", fotos: ["fotos/pilates-marrom-1.jpg", "fotos/pilates-marrom-2.jpg"] },
+      { nome: "Preta", cor: "#1d1d1f", fotos: ["fotos/pilates-preta-1.jpg"] },
+      { nome: "Bordô", cor: "#581a2b", fotos: ["fotos/pilates-bordo-1.jpg"] },
     ] },
   { id: "calca-wide-leg", colecao: "everyday", tipo: "nova", nome: "Calça wide leg", categoria: "Calças", preco: 140,
     texto: "Calça modelo wide leg. Consulte os tamanhos na conversa.",

@@ -186,8 +186,10 @@ const CONJUNTOS = [
 
 // Capa: as fotos trocam a cada visita e de tempos em tempos.
 // No meio entram só estas fotos (blusas com a modelo no jardim).
-// Embaixo à esquerda o site sorteia um óculos ou acessório, e à direita outra peça (a última foto da cor sorteada).
+// Embaixo à esquerda o site sorteia um óculos ou acessório, e à direita outra peça
+// da coleção da capa (a última foto da cor sorteada).
 const CAPA = {
+  colecao: "verao",
   segundos: 7,
   meio: [
     "fotos/boho-turquesa-1.jpg",

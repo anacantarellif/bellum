@@ -210,7 +210,7 @@
   const colagem = document.querySelector(".colagem"), quadros = [...colagem.querySelectorAll("div")];
   const ehAcessorio = (p) => p.categoria === "Óculos" || p.categoria === "Acessórios";
   const tiragem = (acessorio, qual) => PECAS.filter((p) => ehAcessorio(p) === acessorio).flatMap((p) => p.cores.filter((c) => c.fotos?.length).map((c) => ({ p, c, f: c.fotos.at(qual) })));
-  const meio = CAPA.meio.flatMap((f) => PECAS.flatMap((p) => p.cores.filter((c) => c.fotos?.includes(f)).map((c) => ({ p, c, f })))), acessorios = tiragem(true, 0), outras = tiragem(false, -1);
+  const meio = CAPA.meio.flatMap((f) => PECAS.flatMap((p) => p.cores.filter((c) => c.fotos?.includes(f)).map((c) => ({ p, c, f })))), acessorios = tiragem(true, 0), outras = tiragem(false, -1).filter((x) => [x.p.colecao].flat().includes(CAPA.colecao));
   let vistas = [];
   try { vistas = JSON.parse(localStorage.getItem("bellum-capa")) || []; } catch { /* sem armazenamento, sorteia igual */ }
   let atuais = vistas.slice(-3);

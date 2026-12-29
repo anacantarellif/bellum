@@ -198,6 +198,46 @@
   $("papeis").innerHTML = papel(290, 24, 300, 250, "#74c6cf", 3) + papel(10, 190, 270, 330, "#ef8a5c", -3) + papel(330, 330, 240, 190, "#7d1f3a", -4) + papel(70, 40, 200, 180, "#d9c4a8", -6);
 
   document.querySelectorAll("[data-insta]").forEach((a) => { a.href = linkInsta(false); if (!novaAba) a.removeAttribute("target"); });
+  // Fotos da capa: três sorteios que não repetem a foto anterior, nem entre uma visita e outra
+  const colagem = document.querySelector(".colagem"), quadros = [...colagem.querySelectorAll("div")];
+  const ehAcessorio = (p) => p.categoria === "Óculos" || p.categoria === "Acessórios";
+  const tiragem = (acessorio, qual) => PECAS.filter((p) => ehAcessorio(p) === acessorio).flatMap((p) => p.cores.filter((c) => c.fotos?.length).map((c) => ({ p, c, f: c.fotos.at(qual) })));
+  const meio = CAPA.meio.flatMap((f) => PECAS.flatMap((p) => p.cores.filter((c) => c.fotos?.includes(f)).map((c) => ({ p, c, f })))), acessorios = tiragem(true, 0), outras = tiragem(false, -1);
+  let vistas = [];
+  try { vistas = JSON.parse(localStorage.getItem("bellum-capa")) || []; } catch { /* sem armazenamento, sorteia igual */ }
+  let atuais = vistas.slice(-3);
+  function sortear() {
+    // o meio passa por todas as blusas antes de repetir
+    let livres = meio.filter((x) => !vistas.includes(x.f));
+    if (!livres.length) { vistas = vistas.slice(-3); livres = meio.filter((x) => !vistas.includes(x.f)); }
+    const um = (lista) => lista[Math.floor(Math.random() * lista.length)], a = um(livres.length ? livres : meio);
+    // sorteia primeiro a peça e depois a cor, para peça com muitas cores não aparecer demais
+    const peca = (lista) => { const p = um([...new Set(lista.map((x) => x.p))]); return um(lista.filter((x) => x.p === p)); };
+    const novas = [a, peca(acessorios.filter((x) => !atuais.includes(x.f))), peca(outras.filter((x) => x.p !== a.p && !atuais.includes(x.f)))];
+    atuais = novas.map((x) => x.f);
+    vistas = [...vistas.filter((f) => meio.some((x) => x.f === f)), ...atuais.slice(1), a.f];
+    try { localStorage.setItem("bellum-capa", JSON.stringify(vistas)); } catch { /* idem */ }
+    return novas;
+  }
+  const parado = matchMedia("(prefers-reduced-motion: reduce)");
+  function trocarCapa(primeira) {
+    sortear().forEach(async (x, i) => {
+      const img = new Image();
+      img.alt = `${nome(x.p)}, ${x.c.nome}`; img.src = x.f;
+      if (primeira) quadros[i].append(img);
+      try { await img.decode(); } catch { if (!primeira) return; }
+      const forma = img.naturalHeight / img.naturalWidth;
+      img.classList.toggle("larga", i === 2 && (forma < 0.85 || forma > 1.36)); // foto comprida aparece inteira
+      if (primeira) return;
+      quadros[i].append(img);
+      await img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: i * 180, fill: "backwards", easing: "ease" }).finished.catch(() => {});
+      while (quadros[i].firstChild !== img) quadros[i].firstChild.remove();
+    });
+  }
+  trocarCapa(true);
+  // Com o mouse em cima, a aba escondida ou movimento reduzido no aparelho, a capa fica parada
+  setInterval(() => { if (!parado.matches && !document.hidden && !$("vitrine").hidden && !colagem.matches(":hover")) trocarCapa(); }, CAPA.segundos * 1000);
+
   vitrine();
   guardar();
   addEventListener("hashchange", rota);

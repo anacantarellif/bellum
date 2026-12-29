@@ -180,3 +180,19 @@ const CONJUNTOS = [
   ["top-tubo", "wide-leg-colorida"],
   ["conjunto-3-pecas", "oculos-mason"],
 ];
+
+// Capa: as fotos trocam a cada visita e de tempos em tempos.
+// No meio entram só estas fotos (blusas com a modelo no jardim).
+// Embaixo à esquerda o site sorteia um óculos ou acessório, e à direita outra peça (a última foto da cor sorteada).
+const CAPA = {
+  segundos: 7,
+  meio: [
+    "fotos/boho-turquesa-1.jpg",
+    "fotos/top-amarelo-1.jpg",
+    "fotos/drapeado-bege-1.jpg",
+    "fotos/drapeado-marrom-1.jpg",
+    "fotos/renda-branco-1.jpg",
+    "fotos/lenco-marrom-1.jpg",
+    "fotos/tubo-lilas-1.jpg",
+  ],
+};

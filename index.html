@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Bellum coleção de verão</title>
+<meta name="claude:search" content="Vitrine online da loja de moda feminina Bellum, com as peças das coleções de verão, Everyday e Y2K. A pessoa vê fotos, cores, tamanhos e preço e encomenda pelo Instagram para retirar na loja. Visual de colagem com papel rasgado em creme, terracota, turquesa e vinho. Catálogo, lookbook, site de loja de roupas e acessórios.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Peças da coleção de verão da Bellum. Escolha, encomende pelo Instagram e retire na loja em São Leopoldo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header><a class="marca" href="#inicio"><img src="logo.svg" alt="Bellum" width="58" height="68"></a><nav aria-label="Principal"><a href="#pecas">Peças</a><a href="#como-encomendar">Como encomendar</a><a href="#loja">A loja</a></nav>
+<a class="carrinho-link" id="carrinho" href="#pedido" aria-label="Pedido"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 12h10.6L21 6.5H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>Pedido<span id="quantos" hidden></span></a></header>
+<main id="vitrine">
+<section class="capa" id="inicio"><div class="chamada"><h1>Coleção de verão</h1><p>Seu estilo, suas escolhas. Encomende pelo Instagram e retire na loja.</p><a class="botao" href="#pecas">Ver as peças</a></div>
+<div class="colagem"><svg id="papeis" viewBox="0 0 600 560" aria-hidden="true"></svg>
+<img class="c1" src="fotos/boho-turquesa-1.jpg" alt="Mulher usando a blusa boho turquesa com a faixa no pescoço, em um jardim"><img class="c2" src="fotos/mason-dourado-1.jpg" alt="Óculos Mason com hastes douradas"><img class="c3" src="fotos/boho-vinho-1.jpg" alt="Blusa boho vinho com faixa"></div></section>
+<section class="faixa" id="pecas"><div class="filtros" id="categorias" role="group" aria-label="Tipo de peça"></div><div id="grades"></div></section>
+<section class="faixa passos" id="como-encomendar"><h2>Como encomendar</h2><ol>
+<li><h3>Monte o pedido</h3><p>Escolha cor e tamanho e adicione as peças que você quer.</p></li>
+<li><h3>Envie pelo Instagram</h3><p>O site escreve o pedido. Você copia, abre o Instagram e cola na conversa.</p></li>
+<li><h3>Retire na loja</h3><p>A gente avisa você quando o pedido estiver pronto para retirar.</p></li></ol></section>
+<section class="faixa loja" id="loja"><div><h2>Venha garimpar na loja</h2><p>No brechó da loja física você encontra peças seminovas cheias de estilo.</p></div>
+<dl><dt>Endereço</dt><dd>Rua Porto Belo, 143, Campestre<br>São Leopoldo</dd><dt>Atendimento</dt><dd>Segunda a sexta-feira<br>9h30 às 11h30 e 13h30 às 17h</dd></dl></section>
+</main>
+<main id="detalhe" hidden></main>
+<main id="pedido-tela" hidden></main>
+<footer class="faixa"><img src="logo-claro.svg" alt="Bellum" width="110" height="129" loading="lazy"><a data-insta href="https://www.instagram.com/bellum.br/" target="_blank" rel="noopener">Instagram @bellum.br</a></footer>
+<script src="pecas.js"></script><script src="app.js"></script>
+</body></html>

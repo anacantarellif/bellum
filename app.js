@@ -126,8 +126,7 @@
     peca = p; cor = p.cores[0]; nFoto = 0; tamanho = null; opcao = p.opcoes?.[0];
     const sugestoes = combinam(p);
     const info = [["Material", p.material], ["Estado", p.estado]].filter((x) => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
-    $("detalhe").innerHTML = `<article class="peca faixa"><div id="galeria"></div><div class="ficha">
-      <a class="voltar" href="#pecas">Ver todas as peças</a>
+    $("detalhe").innerHTML = `<article class="peca faixa"><a class="voltar seta" id="voltar" href="#pecas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 5.500L3.500 12l6.500 6.500"/></svg>Voltar</a><div id="galeria"></div><div class="ficha">
       <div><h1 tabindex="-1" id="nome">${esc(p.nome)}</h1><p class="preco" id="preco"></p></div><p>${esc(p.texto)}</p>
       ${p.opcoes ? `<fieldset><legend>O que você quer levar</legend><div class="opcoes" id="opcoes">${p.opcoes.map((o, i) => `<button type="button" data-i="${i}">${esc(o.nome)}: ${reais(o.preco)}</button>`).join("")}</div></fieldset>` : ""}
       <fieldset${p.cores.length < 2 ? " hidden" : ""}><legend>${esc(p.rotuloCor || "Cor")}</legend><div class="opcoes cores" id="cores">${p.cores.map((c, i) => `<button type="button" data-i="${i}">${bola(c)}${esc(c.nome)}</button>`).join("")}</div></fieldset>
@@ -135,6 +134,8 @@
       ${info && `<dl>${info}</dl>`}
       <div class="pedir"><button type="button" class="botao claro" id="adicionar">Adicionar ao pedido</button><button type="button" class="botao" id="pedir">${verbo(p)}</button><p class="aviso" id="feito" role="status"></p><p>O pedido vai pelo Instagram. O pagamento não é feito no site, e você retira a peça na loja.</p></div>
       </div></article>${sugestoes.length ? `<section class="faixa sugestoes"><h2>Que tal completar o conjunto?</h2><ul class="grade" id="sugestoes">${sugestoes.map(sugestao).join("")}</ul></section>` : ""}`;
+    // Volta para onde a cliente estava; se ela abriu a peça por um link direto, vai para a vitrine
+    $("voltar").addEventListener("click", (e) => { if (history.state?.n > 0) { e.preventDefault(); history.back(); } });
     $("sugestoes")?.addEventListener("change", (e) => {
       if (e.target.dataset.c !== "cor") return;
       const li = e.target.closest("li"), q = PECAS.find((x) => x.id === li.dataset.id), t = li.querySelector("[data-c=tamanho]");
@@ -176,11 +177,18 @@
     $("feito").textContent = "";
   }
 
-  function rota() {
+  let passo = history.state?.n || 0, altura = 0;
+  history.replaceState({ n: passo }, "");
+  function rota(e) {
+    // Entrada sem número é página nova; com número, a cliente voltou ou avançou no navegador
+    const voltou = !!e && history.state?.n != null;
+    if (e && !voltou) history.replaceState({ n: ++passo }, ""); else passo = history.state?.n || 0;
+    if (e && !$("vitrine").hidden) altura = scrollY;
     const id = location.hash.slice(1), p = PECAS.find((x) => x.id === id), carrinho = id === "pedido";
     $("vitrine").hidden = !!p || carrinho; $("detalhe").hidden = !p; $("pedido-tela").hidden = !carrinho;
     if (p) abrir(p); else if (carrinho) verPedido();
     if (p || carrinho) { scrollTo({ top: 0, behavior: "instant" }); $(p ? "nome" : "titulo-pedido").focus({ preventScroll: true }); }
+    else if (voltou) requestAnimationFrame(() => scrollTo({ top: altura, behavior: "instant" }));
     else if (id) $(id)?.scrollIntoView({ behavior: "instant" });
   }
 
